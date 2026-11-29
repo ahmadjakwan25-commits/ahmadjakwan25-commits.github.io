@@ -62,6 +62,9 @@ body.qlock{overflow:hidden}
 .qs-nav button{flex:1;background:#fffdf0;border:1px solid #d6c08e;color:#164e50;border-radius:12px;padding:11px;font:inherit;font-weight:600;cursor:pointer}
 .qs-nav button[disabled]{opacity:.4;cursor:default}
 .qr-credit{text-align:center;color:#9b7945;font-size:12px;margin-top:18px}
+
+.ap-f{flex:1;width:100%;border:0;background:#fff}
+.ap-bar a.qr-btn{text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -89,10 +92,8 @@ body.qlock{overflow:hidden}
   <div class="section-head"><span class="mini">WELCOME TO OUR WEBSITE</span><h2>ইসলামের সৌন্দর্য জানুন</h2><p>বিশুদ্ধ জ্ঞান অর্জন ও নেক আমলে উদ্বুদ্ধ হওয়ার একটি সুন্দর আয়োজন</p></div>
   <div class="grid">
     <a class="feature" href="#quran" id="quranOpen" style="display:block;cursor:pointer"><div class="feature-icon">📖</div><h3>কুরআন</h3><p>সম্পূর্ণ কুরআন পড়ুন, মুহিউদ্দীন খান-এর বাংলা তরজমাসহ।</p></a>
-    <article class="feature"><div class="feature-icon">📖</div><h3>কুরআন শিক্ষা</h3><p>পবিত্র কুরআনের আয়াত, অর্থ ও শিক্ষা থেকে জীবন গড়ার অনুপ্রেরণা।</p></article>
     <a class="feature" href="#hadith" id="hadithOpen" style="display:block;cursor:pointer"><div class="feature-icon">🌙</div><h3>হাদিস ও সুন্নাহ</h3><p>সিহাহ সিত্তাহর হাদিস আরবি ও বাংলাসহ পড়ুন, রাসুলুল্লাহ ﷺ-এর বাণী ও আদর্শ থেকে দিকনির্দেশনা নিন।</p></a>
-    <article class="feature"><div class="feature-icon">🕌</div><h3>ইবাদত ও আমল</h3><p>নামাজ, দোয়া, যিকির ও নেক আমল সম্পর্কে প্রয়োজনীয় আলোচনা।</p></article>
-  </div>
+    </div>
 </section>
 <section class="quote">
   <div class="quote-inner">
@@ -104,12 +105,27 @@ body.qlock{overflow:hidden}
 <section class="section" id="topics">
   <div class="section-head"><span class="mini">EXPLORE TOPICS</span><h2>ইসলামিক বিষয়সমূহ</h2><p>আপনার পছন্দের বিষয় নির্বাচন করে পড়া শুরু করুন</p></div>
   <div class="grid">
-    <article class="feature"><div class="feature-icon">💚</div><h3>ঈমান ও আকিদা</h3><p>ঈমানের মৌলিক বিষয়, আকিদা ও আত্মশুদ্ধির আলোচনা।</p></article>
-    <article class="feature"><div class="feature-icon">🤲</div><h3>দোয়া ও যিকির</h3><p>দৈনন্দিন জীবনের মাসনুন দোয়া ও যিকিরের সংকলন।</p></article>
-    <article class="feature"><div class="feature-icon">⚖️</div><h3>মাসআলা-মাসায়েল</h3><p>ইবাদত ও দৈনন্দিন জীবন সম্পর্কিত প্রয়োজনীয় মাসআলা।</p></article>
-    <article class="feature"><div class="feature-icon">🌿</div><h3>ইসলামি আদব</h3><p>চরিত্র, শিষ্টাচার, পরিবার ও সমাজজীবনের শিক্ষা।</p></article>
-    <article class="feature"><div class="feature-icon">📚</div><h3>ইসলামি ইতিহাস</h3><p>নবী-রাসুল, সাহাবায়ে কেরাম ও মুসলিম ঐতিহ্যের পাঠ।</p></article>
-    <article class="feature"><div class="feature-icon">✨</div><h3>ইমান ও আমল</h3><p>নিজেকে গড়ার অনুপ্রেরণামূলক আলোচনা ও নসিহত।</p></article>
+    <a class="feature" href="#app-salat" style="display:block;cursor:pointer"><div class="feature-icon">🕌</div><h3>নামাজের সময়</h3><p>সময়সূচি ও বাকি সময়</p></a>
+    <a class="feature" href="#app-salat" style="display:block;cursor:pointer"><div class="feature-icon">🕋</div><h3>নামাজ</h3><p>নিয়ম, দোয়া, মুনাজাত, ছোট সূরা</p></a>
+    <a class="feature" href="#app-quran&tab=v" style="display:block;cursor:pointer"><div class="feature-icon">🎧</div><h3>তেলাওয়াত</h3><p>পাতা উল্টে পড়ুন, সূরা-পারা মেনু</p></a>
+    <a class="feature" href="#app-quran" style="display:block;cursor:pointer"><div class="feature-icon">📕</div><h3>১৫ লাইনের কুরআন</h3><p>হাফেজি ধাঁচের পাতা</p></a>
+    <a class="feature" href="#app-dua" style="display:block;cursor:pointer"><div class="feature-icon">🤲</div><h3>দোয়া</h3><p>হাদিসের, সকাল-সন্ধ্যার, মুনাজাত, কুরআনের</p></a>
+    <a class="feature" href="#app-masail" style="display:block;cursor:pointer"><div class="feature-icon">❓</div><h3>মাসায়েল</h3><p>বিষয়ভিত্তিক</p></a>
+    <a class="feature" href="#app-library" style="display:block;cursor:pointer"><div class="feature-icon">📚</div><h3>কিতাব</h3><p>অনলাইনে পড়ুন বা ডাউনলোড করে অফলাইনে</p></a>
+    <a class="feature" href="#app-library" style="display:block;cursor:pointer"><div class="feature-icon">📄</div><h3>পিডিএফ যোগ করে পড়ুন</h3><p>নিজের কিতাব যোগ করুন</p></a>
+    <a class="feature" href="#app-essay" style="display:block;cursor:pointer"><div class="feature-icon">✍️</div><h3>প্রবন্ধ</h3><p>বিষয়ভিত্তিক লেখা</p></a>
+    <a class="feature" href="#app-live" style="display:block;cursor:pointer"><div class="feature-icon">📺</div><h3>ইসলামিক লাইভ</h3><p>সরাসরি সম্প্রচার</p></a>
+    <a class="feature" href="#app-qibla" style="display:block;cursor:pointer"><div class="feature-icon">🧭</div><h3>কিবলা</h3><p>দিক নির্ণয়</p></a>
+    <a class="feature" href="#app-tasbih" style="display:block;cursor:pointer"><div class="feature-icon">📿</div><h3>তাসবিহ</h3><p>গণনা করুন</p></a>
+    <a class="feature" href="#app-amol" style="display:block;cursor:pointer"><div class="feature-icon">✅</div><h3>আমল ট্র্যাকার</h3><p>প্রতিদিনের আমল</p></a>
+    <a class="feature" href="#app-quiz" style="display:block;cursor:pointer"><div class="feature-icon">🧠</div><h3>ছোটদের ইসলামিক কুইজ</h3><p>শিখুন খেলতে খেলতে</p></a>
+    <a class="feature" href="#app-names" style="display:block;cursor:pointer"><div class="feature-icon">🌙</div><h3>ইসলামিক নাম</h3><p>ছেলে ও মেয়েদের নাম, অর্থসহ</p></a>
+    <a class="feature" href="#app-asma" style="display:block;cursor:pointer"><div class="feature-icon">✨</div><h3>আসমাউল হুসনা</h3><p>আল্লাহর সুন্দর নামসমূহ</p></a>
+    <a class="feature" href="#app-cal" style="display:block;cursor:pointer"><div class="feature-icon">📅</div><h3>ক্যালেন্ডার</h3><p>তারিখ ও মাস</p></a>
+    <a class="feature" href="#app-days" style="display:block;cursor:pointer"><div class="feature-icon">🌠</div><h3>গুরুত্বপূর্ণ দিন</h3><p>ইসলামি দিবস</p></a>
+    <a class="feature" href="#app-home" style="display:block;cursor:pointer"><div class="feature-icon">📒</div><h3>হিসাবের খাতা</h3><p>আয়, ব্যয়, দেনা-পাওনা</p></a>
+    <a class="feature" href="#app-travel" style="display:block;cursor:pointer"><div class="feature-icon">🗺️</div><h3>মুসাফির</h3><p>জেলা ভ্রমণ ও ছবি</p></a>
+    <a class="feature" href="#app-set" style="display:block;cursor:pointer"><div class="feature-icon">🎨</div><h3>থিম ও সেটিং</h3><p>নিজের মতো সাজান</p></a>
   </div>
 </section>
 <section class="section" id="articles">
@@ -393,6 +409,35 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classLis
     else if(b)location.hash='hadith';
     else{try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}window.dispatchEvent(new Event('hashchange'));}
   });
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+<div class="qr" id="ap" hidden role="dialog" aria-modal="true" aria-labelledby="apT">
+  <div class="qr-bar ap-bar">
+    <button type="button" class="qr-btn" id="apBack">← ফিরে যান</button>
+    <h2 id="apT">আল-মিফতাহ</h2>
+    <a class="qr-btn" id="apNew" href="https://ahmadjakwan25-commits.github.io/hishab/" target="_blank" rel="noopener" aria-label="নতুন ট্যাবে খুলুন">↗</a>
+  </div>
+  <iframe class="ap-f" id="apF" title="আল-মিফতাহ অ্যাপ" allow="geolocation; clipboard-write" loading="lazy"></iframe>
+</div>
+<script>
+(function(){
+  var BASE='https://ahmadjakwan25-commits.github.io/hishab/',ap=document.getElementById('ap'),f=document.getElementById('apF'),nw=document.getElementById('apNew'),T=document.getElementById('apT'),cur='';
+  function route(){
+    var h=(location.hash||'').replace('#',''),m=/^app-([a-z]+(?:&tab=[a-z])?)$/.exec(h);
+    if(m){
+      var u=BASE+'?open='+m[1];
+      if(cur!==u){cur=u;f.src=u;nw.href=u;}
+      ap.hidden=false;document.body.style.overflow='hidden';
+    }else if(!ap.hidden){
+      ap.hidden=true;document.body.style.overflow='';cur='';f.removeAttribute('src');
+    }
+  }
+  document.getElementById('apBack').addEventListener('click',function(){
+    if(/^#app-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}route();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ap.hidden)document.getElementById('apBack').click();});
   window.addEventListener('hashchange',route);
   route();
 })();
