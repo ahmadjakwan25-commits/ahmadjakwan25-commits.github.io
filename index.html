@@ -131,7 +131,7 @@ footer a{color:var(--gold2)}
 .oa .tz{position:absolute;left:20%;width:60%;top:67%;height:25%;border-radius:18px;cursor:default}
 .cnt{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,30,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .cnt[hidden]{display:none}
-.cnt .bx{width:100%;max-width:340px;text-align:center;color:#fff;padding:26px 22px 22px;border-radius:26px;background:linear-gradient(160deg,#0f4f8f,#0a1f66);border:2px solid #fde68a;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.cnt .bx{max-height:92vh;overflow-y:auto;width:100%;max-width:340px;text-align:center;color:#fff;padding:26px 22px 22px;border-radius:26px;background:linear-gradient(160deg,#0f4f8f,#0a1f66);border:2px solid #fde68a;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .cnt.g .bx{background:linear-gradient(160deg,#0f766e,#064e3b)}
 .cnt .cn{margin:0;font-size:19px;color:#fde68a;font-weight:700}
 .cnt .num{margin:10px 0 2px;font-size:52px;font-weight:700;line-height:1.2}
@@ -429,9 +429,9 @@ footer a{color:var(--gold2)}
   var API='https://api.github.com/repos/';
   var box=document.createElement('div');
   box.className='cnt';box.hidden=true;
-  box.innerHTML='<div class="bx" role="dialog" aria-modal="true"><p class="cn"></p><p class="num"></p><p class="lb">মোট ডাউনলোড</p><ul class="ls"></ul><button type="button" class="x">বন্ধ করুন</button></div>';
+  box.innerHTML='<div class="bx" role="dialog" aria-modal="true"><p class="cn"></p><p class="num"></p><p class="lb">মোট ডাউনলোড</p><ul class="ls"></ul><p class="lb vh" hidden>পাতায় ঢোকা (গত ৭ দিন)</p><ul class="ls vs"></ul><button type="button" class="x">বন্ধ করুন</button></div>';
   document.body.appendChild(box);
-  var cn=box.querySelector('.cn'),num=box.querySelector('.num'),lb=box.querySelector('.lb'),ls=box.querySelector('.ls');
+  var cn=box.querySelector('.cn'),num=box.querySelector('.num'),lb=box.querySelector('.lb'),ls=box.querySelector('.ls'),vh=box.querySelector('.vh'),vs=box.querySelector('.vs');
   function close(){box.hidden=true;}
   box.querySelector('.x').addEventListener('click',close);
   box.addEventListener('click',function(e){if(e.target===box)close();});
@@ -461,9 +461,40 @@ footer a{color:var(--gold2)}
         return {text:'প্রায় '+bd(m.replace(/[kKMG]/,'').trim())+u,rows:[]};
       });
   }
+
+  var NS='almiftah-ahmadjakwan25',CA='https://api.counterapi.dev/v1/';
+  function day(off){return new Date(Date.now()+6*3600000-(off||0)*86400000).toISOString().slice(0,10);}
+  function cget(k){
+    return fetch(CA+NS+'/'+k).then(function(r){if(!r.ok)return 0;return r.json();})
+      .then(function(j){return (j&&j.count)||0;}).catch(function(){return null;});
+  }
+  function cup(k){try{fetch(CA+NS+'/'+k+'/up').catch(function(){});}catch(e){}}
+  (function track(){
+    try{
+      if(location.search.indexOf('owner=1')>-1)localStorage.setItem('mf_owner','1');
+      if(location.search.indexOf('owner=0')>-1)localStorage.removeItem('mf_owner');
+      if(localStorage.getItem('mf_owner'))return;
+      var t=day(0);
+      if(!sessionStorage.getItem('mf_v')){sessionStorage.setItem('mf_v',t);cup('v-'+t);}
+      if(localStorage.getItem('mf_u')!==t){localStorage.setItem('mf_u',t);cup('u-'+t);}
+    }catch(e){}
+  })();
+  function loadVisits(){
+    var days=[];for(var i=0;i<7;i++)days.push(day(i));
+    vh.hidden=false;vs.innerHTML='<li><span>লোড হচ্ছে…</span><span></span></li>';
+    Promise.all(days.map(function(d){return Promise.all([cget('v-'+d),cget('u-'+d)]);})).then(function(res){
+      vs.innerHTML='';
+      res.forEach(function(r,i){
+        var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+        a.textContent=i===0?'আজ':bd(days[i].slice(5).split('-').reverse().join('/'));
+        b.textContent=(r[0]===null||r[1]===null)?'—':bn(r[0])+' বার · '+bn(r[1])+' জন';
+        li.appendChild(a);li.appendChild(b);vs.appendChild(li);
+      });
+    });
+  }
   function show(name,repo,green){
     box.className='cnt'+(green?' g':'');box.hidden=false;
-    cn.textContent=name;num.textContent='…';lb.textContent='লোড হচ্ছে…';ls.innerHTML='';
+    cn.textContent=name;num.textContent='…';lb.textContent='লোড হচ্ছে…';ls.innerHTML='';vh.hidden=true;vs.innerHTML='';if(green)loadVisits();
     var code='';
     viaApi(repo)
       .catch(function(e){code=e&&e.code?e.code:'নেটওয়ার্ক';return viaShield(repo);})
