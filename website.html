@@ -124,6 +124,19 @@ body.qlock{overflow:hidden}
 .fx-st .ic{width:92px;height:92px;margin:0 auto 14px;border-radius:28px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#e5f2eb,#e8eafa);box-shadow:0 12px 26px #29433318}
 .fx-st h3{margin:0 0 6px;font-size:24px;color:var(--deep)}.fx-st p{margin:0 auto 6px;max-width:420px;color:var(--muted);line-height:1.8}
 .fx-st .pill{display:inline-block;margin:8px 0 14px;padding:5px 16px;border-radius:30px;background:#fff3d6;border:1px solid #e7ca91;color:#8a6428;font-weight:600;font-size:14px}
+
+.vc{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,28,24,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vc[hidden]{display:none}
+.vc-b{position:relative;width:100%;max-width:460px;max-height:90vh;overflow:auto;border-radius:26px;background:linear-gradient(160deg,#0b2f3b,#124b43 60%,#1c6b57);color:#fff;padding:22px 20px 20px;border:1.5px solid #d7ad63;box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.vc-b h3{margin:0 0 4px;font-size:21px;color:#f1d49a}.vc-b .s{margin:0 0 14px;color:#bfe0d3;font-size:13.5px}
+.vc-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:16px;cursor:pointer}
+.vc-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.vc-big div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;padding:12px;text-align:center}
+.vc-big b{display:block;font-size:34px;color:#f1d49a;line-height:1.2}.vc-big span{font-size:13px;color:#d7ebe2}
+.vc-r{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.vc-r .d{flex:none;width:98px;color:#d7ebe2}.vc-r .bar{flex:1;height:12px;border-radius:8px;background:#ffffff1c;overflow:hidden}
+.vc-r .bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#e7ca91,#c69b55)}.vc-r .n{flex:none;width:44px;text-align:right;font-weight:700;color:#f1d49a}
+.vc-n{margin:12px 0 0;font-size:12px;line-height:1.7;color:#a9cbbd}
 </style>
 </head>
 <body>
@@ -148,7 +161,7 @@ body.qlock{overflow:hidden}
   <div class="dl-wrap"><a class="btn btn-dl" href="index.html">⬇&nbsp; আল-মিফতাহ ডাউনলোড করুন</a></div>
 </section>
 <section class="section" id="about">
-  <div class="section-head"><span class="mini">WELCOME TO OUR WEBSITE</span><h2>ইসলামের সৌন্দর্য জানুন</h2><p>বিশুদ্ধ জ্ঞান অর্জন ও নেক আমলে উদ্বুদ্ধ হওয়ার একটি সুন্দর আয়োজন</p></div>
+  <div class="section-head"><span class="mini">WELCOME TO OUR WEBSITE</span><h2>ইসলামের <span id="vcTap" style="-webkit-tap-highlight-color:transparent;user-select:none">সৌন্দর্য</span> জানুন</h2><p>বিশুদ্ধ জ্ঞান অর্জন ও নেক আমলে উদ্বুদ্ধ হওয়ার একটি সুন্দর আয়োজন</p></div>
   <div class="grid">
     <a class="feature" href="#quran" id="quranOpen" style="display:block;cursor:pointer"><div class="feature-icon">📖</div><h3>কুরআন</h3><p>সম্পূর্ণ কুরআন পড়ুন, মুহিউদ্দীন খান-এর বাংলা তরজমাসহ।</p></a>
     <a class="feature" href="#hadith" id="hadithOpen" style="display:block;cursor:pointer"><div class="feature-icon">🌙</div><h3>হাদিস ও সুন্নাহ</h3><p>সিহাহ সিত্তাহর হাদিস আরবি ও বাংলাসহ পড়ুন, রাসুলুল্লাহ ﷺ-এর বাণী ও আদর্শ থেকে দিকনির্দেশনা নিন।</p></a>
@@ -642,6 +655,48 @@ document.getElementById('fxBack').addEventListener('click',function(){
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fx.hidden)document.getElementById('fxBack').click();});
 window.addEventListener('hashchange',route);route();
+})();
+</script>
+<div class="vc" id="vc" hidden role="dialog" aria-modal="true" aria-labelledby="vcT"><div class="vc-b"><button type="button" class="vc-x" id="vcX" aria-label="বন্ধ করুন">&#10005;</button><h3 id="vcT">দর্শক পরিসংখ্যান</h3><p class="s">প্রতিদিন কতজন ঢুকেছেন</p><div id="vcIn"></div></div></div>
+<script>
+(function(){
+var NS='ahmadjakwan25-mifta-web',API='https://abacus.jasoncameron.dev/';
+function ld(k){try{return localStorage.getItem('mf_'+k)}catch(e){return null}}function sv(k,v){try{localStorage.setItem('mf_'+k,v)}catch(e){}}
+function bn(n){try{return Number(n).toLocaleString('bn-BD',{useGrouping:true});}catch(e){return String(n);}}
+function dayKey(off){var d=new Date(Date.now()-(off||0)*864e5);try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}catch(e){return d.toISOString().slice(0,10);}}
+function hit(k){return fetch(API+'hit/'+NS+'/'+k).then(function(r){if(!r.ok)throw 0;return r.json();});}
+function get(k){return fetch(API+'get/'+NS+'/'+k).then(function(r){if(r.status===404)return {value:0};if(!r.ok)throw 0;return r.json();}).then(function(j){return +j.value||0;});}
+/* প্রতিদিন একটি ব্রাউজার থেকে একবার গণনা */
+setTimeout(function(){
+  try{var t=dayKey(0);if(ld('owner')||ld('vc_'+t))return;
+  hit('d-'+t).then(function(){sv('vc_'+t,'1');hit('total').catch(function(){});}).catch(function(){});}catch(e){}
+},1200);
+var vc=document.getElementById('vc'),vin=document.getElementById('vcIn');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function show(){
+  sv('owner','1');vc.hidden=false;vin.textContent='';vin.appendChild(el('p','vc-n','লোড হচ্ছে…'));
+  var keys=[];for(var i=0;i<14;i++)keys.push(dayKey(i));
+  Promise.all(keys.map(function(k){return get('d-'+k).catch(function(){return -1;});}).concat([get('total').catch(function(){return -1;})])).then(function(v){
+    var tot=v.pop();vin.textContent='';
+    if(v.every(function(x){return x<0;})){vin.appendChild(el('p','vc-n','পরিসংখ্যান আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'));return;}
+    var big=el('div','vc-big'),a=el('div'),b=el('div');
+    a.appendChild(el('b','',bn(Math.max(0,v[0]))));a.appendChild(el('span','','আজ'));
+    b.appendChild(el('b','',tot>=0?bn(tot):'—'));b.appendChild(el('span','','সর্বমোট'));big.appendChild(a);big.appendChild(b);vin.appendChild(big);
+    var mx=Math.max.apply(null,v.map(function(x){return Math.max(0,x);}).concat([1]));
+    keys.forEach(function(k,i){
+      var r=el('div','vc-r'),d=el('span','d');
+      try{d.textContent=new Date(k+'T12:00:00+06:00').toLocaleDateString('bn-BD',{day:'numeric',month:'short',weekday:'short'});}catch(e){d.textContent=k;}
+      var bar=el('span','bar'),f=el('i');f.style.width=(Math.max(0,v[i])/mx*100)+'%';bar.appendChild(f);
+      r.appendChild(d);r.appendChild(bar);r.appendChild(el('span','n',v[i]<0?'—':bn(v[i])));vin.appendChild(r);
+    });
+    vin.appendChild(el('p','vc-n','প্রতিটি ব্রাউজার দিনে একবার গণনা হয়। আপনার নিজের ফোনের ভিজিট আর গণনা হবে না।'));
+  });
+}
+var taps=0,tmr=0,tp=document.getElementById('vcTap');
+if(tp)tp.addEventListener('click',function(){taps++;clearTimeout(tmr);tmr=setTimeout(function(){taps=0;},2500);if(taps>=5){taps=0;show();}});
+document.getElementById('vcX').addEventListener('click',function(){vc.hidden=true;});
+vc.addEventListener('click',function(e){if(e.target===vc)vc.hidden=true;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!vc.hidden)vc.hidden=true;});
 })();
 </script>
 </body>
